@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | F2D Studio</title>
+<meta name="description" content="Questions about F2D Studio, your Fusion 360 assembly or a ROS 2 export? Send a message through a prefilled GitHub issue.">
+<meta name="theme-color" content="#6d3fd1">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("f2d-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="F2D Studio, home"><img src="assets/logo.png" width="44" height="44" alt=""></a>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a class="opt" href="index.html#how">How it works</a>
+      <a href="docs.html">Docs</a>
+      <a class="on" aria-current="page" href="contact.html">Contact</a>
+      <a class="btn" href="https://github.com/sam-airobotics/F2D-Studio">Get it on GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<header class="chero">
+  <div class="wrap">
+    <h1>Talk to us.</h1>
+    <p class="lede">Questions about F2D Studio, your Fusion 360 assembly or a ROS 2 export? Send a message and we’ll read it.</p>
+
+    <div class="split contact">
+      <div class="cside">
+        <div class="panel">
+          <h3>General and technical</h3>
+          <div class="chk"><span>Email<br><small>[your email]</small></span></div>
+          <div class="chk"><span>Bugs and feature requests<br><small>Public and searchable on GitHub</small></span><a class="btn ghost" href="https://github.com/sam-airobotics/F2D-Studio/issues">Issues</a></div>
+        </div>
+        <div class="panel">
+          <h3>Follow the project</h3>
+          <div class="chk"><span>Repository<br><small>sam-airobotics/F2D-Studio</small></span><a class="btn ghost" href="https://github.com/sam-airobotics/F2D-Studio">Open repo</a></div>
+          <div class="chk"><span>GitHub profile<br><small>github.com/sam-airobotics</small></span><a class="btn ghost" href="https://github.com/sam-airobotics">View profile</a></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Send a message</h3>
+        <label for="topic">Topic</label>
+        <select id="topic">
+          <option>Question</option>
+          <option>Bug report</option>
+          <option>Feature request</option>
+          <option>Collaboration</option>
+        </select>
+        <label for="name">Your name</label>
+        <input id="name" autocomplete="name">
+        <label for="msg">Message</label>
+        <textarea id="msg" placeholder="Which robot are you exporting, and what did you expect to happen?"></textarea>
+        <label for="env">Setup <small style="color:var(--muted);font-weight:400">(optional)</small></label>
+        <input id="env" placeholder="e.g. ROS 2 Jazzy, Gazebo Harmonic, Fusion 360 version">
+        <div style="margin-top:1.25rem"><button class="btn" id="send" type="button">Send</button></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="fine">Sending opens a prefilled GitHub issue in a new tab. You need a GitHub account to submit it, and issues are public, so leave out anything private. Your CAD files are never uploaded.</p>
+      </div>
+    </div>
+  </div>
+</header>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Product</h3><a href="https://github.com/sam-airobotics/F2D-Studio">Download</a><a href="https://github.com/sam-airobotics/F2D-Studio/releases">Releases</a><a href="index.html#how">How it works</a></div>
+      <div><h3>Resources</h3><a href="docs.html">Docs</a><a href="docs.html#getting-started">Getting started</a><a href="docs.html#troubleshooting">Troubleshooting</a></div>
+      <div><h3>Connect</h3><a href="contact.html">Contact</a><a href="https://github.com/sam-airobotics">GitHub</a></div>
+    </div>
+    <p class="copy">© 2026 F2D Studio · [your email]</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

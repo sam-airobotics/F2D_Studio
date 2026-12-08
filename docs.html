@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Docs | F2D Studio</title>
+<meta name="description" content="Install F2D Studio, export a Fusion 360 robot to ROS 2, build the package and simulate it in Gazebo.">
+<meta name="theme-color" content="#6d3fd1">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("f2d-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="F2D Studio, home"><img src="assets/logo.png" width="44" height="44" alt=""></a>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a class="opt" href="index.html#how">How it works</a>
+      <a class="on" aria-current="page" href="docs.html">Docs</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="https://github.com/sam-airobotics/F2D-Studio">Get it on GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap docs">
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="docs-menu"><span id="menu-label">Docs menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <aside class="menu" id="docs-menu" aria-label="Docs menu">
+    <label class="sr" for="dsearch">Search docs</label><input id="dsearch" type="search" placeholder="Search docs" autocomplete="off"><p class="fine" id="dnone" hidden>No matching page.</p>
+    <b>Get started</b><a href="docs.html#intro" data-doc="intro">Introduction</a><a href="docs.html#install" data-doc="install">Install</a><a href="docs.html#getting-started" data-doc="getting-started">Getting started</a>
+    <b>Build</b><a href="docs.html#export" data-doc="export">Export a robot</a><a href="docs.html#simulate" data-doc="simulate">Simulate in Gazebo</a><a href="docs.html#package" data-doc="package">The package</a>
+    <b>Fusion 360</b><a href="docs.html#fusion" data-doc="fusion">Prepare your design</a><a href="docs.html#joints" data-doc="joints">Joints</a>
+    <b>Project</b><a href="docs.html#github" data-doc="github">GitHub and contributors</a>
+    <b>Help</b><a href="docs.html#troubleshooting" data-doc="troubleshooting">Troubleshooting</a>
+  </aside>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ASSUMPTION: the F2D-Studio repo could not be read. Every [bracketed] item and every command is a placeholder to verify against the README. -->
+    <section id="doc-intro" data-label="Introduction">
+      <p class="eyebrow">Get started</p>
+      <h1>Introduction</h1>
+      <p>What F2D Studio is, and the steps from your Fusion 360 design to a robot running in simulation.</p>
+      <p>F2D Studio turns a Fusion 360 robot assembly into a ROS 2 description package, then checks that the robot spawns and moves in Gazebo. The export and the simulation run on your own machine. You work in three stages:</p>
+      <ul>
+        <li><a href="docs.html#export">Export</a> your assembly as links, joints and meshes.</li>
+        <li><a href="docs.html#package">Build</a> the description package with colcon.</li>
+        <li><a href="docs.html#simulate">Simulate</a> the robot in Gazebo and fix what the checks find.</li>
+      </ul>
+      <h2>Get started</h2>
+      <ol class="stepgrid">
+        <li><a href="docs.html#install">Install F2D Studio</a><span>Add it to Fusion 360 from GitHub.</span></li>
+        <li><a href="docs.html#getting-started">Open your assembly</a><span>Name components and define joints.</span></li>
+        <li><a href="docs.html#export">Export a robot</a><span>Generate the ROS 2 description package.</span></li>
+        <li><a href="docs.html#package">Build the package</a><span>Run colcon build on Ubuntu.</span></li>
+        <li><a href="docs.html#simulate">Simulate in Gazebo</a><span>Spawn the robot and check its joints.</span></li>
+        <li><a href="docs.html#export">Export again</a><span>Change the CAD and repeat.</span></li>
+      </ol>
+      <h2>You need</h2>
+      <ul>
+        <li>Fusion 360, to open your robot assembly and run the add-in</li>
+        <li>An Ubuntu 24.04 machine with ROS 2 Jazzy and Gazebo Harmonic, to build and simulate</li>
+        <li>A GitHub account, to download F2D Studio and keep your robot package</li>
+      </ul>
+      <p class="note">Fusion 360 runs on Windows and macOS, while ROS 2 Jazzy targets Ubuntu 24.04. If these are different computers, export on the first and copy the package to the second. [Confirm this matches how you use F2D Studio.]</p>
+      <h2>Your work stays yours</h2>
+      <p>Your designs and exported files stay on your machine and in your own repository. [Confirm: F2D Studio does not upload CAD data.]</p>
+    </section>
+
+    <section id="doc-install" data-label="Install" hidden>
+      <p class="eyebrow">Get started</p>
+      <h1>Install</h1>
+      <p>Add F2D Studio to Fusion 360 and set up ROS 2 for the simulation side.</p>
+      <h2>Add the add-in to Fusion 360</h2>
+      <ol>
+        <li>Download or clone the repository from <a href="https://github.com/sam-airobotics/F2D-Studio">GitHub</a>.</li>
+        <li>In Fusion 360, open Utilities, then Add-Ins, and add the F2D Studio folder. [Verify the exact menu path.]</li>
+        <li>Run the add-in. Its panel appears in Fusion 360. [Verify.]</li>
+      </ol>
+      <pre><code>git clone https://github.com/sam-airobotics/F2D-Studio.git</code></pre>
+      <p>Or clone over SSH. This needs an <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">SSH key added to your GitHub account</a>. Use HTTPS if you have not set one up.</p>
+      <pre><code>git clone git@github.com:sam-airobotics/F2D-Studio.git</code></pre>
+      <p>To check that your SSH key works, run this. GitHub replies with a greeting that includes your username.</p>
+      <pre><code>ssh -T git@github.com</code></pre>
+      <h2>Set up ROS 2</h2>
+      <p>On the Ubuntu machine, install ROS 2 Jazzy and Gazebo Harmonic by following their official guides. Then check that <code>colcon</code> works:</p>
+      <pre><code>source /opt/ros/jazzy/setup.bash
+colcon --help</code></pre>
+    </section>
+
+    <section id="doc-getting-started" data-label="Getting started" hidden>
+      <p class="eyebrow">Get started</p>
+      <h1>Getting started</h1>
+      <p>Prepare an assembly, export it, and see your first robot move in Gazebo.</p>
+      <ol>
+        <li>Open your robot assembly in Fusion 360.</li>
+        <li>Check the list in <a href="docs.html#fusion">Prepare your design</a>.</li>
+        <li>Open F2D Studio and choose your assembly.</li>
+        <li>Export. F2D Studio writes a description package to the folder you pick.</li>
+        <li>Build and launch it. See <a href="docs.html#simulate">Simulate in Gazebo</a>.</li>
+      </ol>
+    </section>
+
+    <section id="doc-export" data-label="Export a robot" hidden>
+      <p class="eyebrow">Build</p>
+      <h1>Export a robot</h1>
+      <p>How an assembly becomes a robot description.</p>
+      <ul>
+        <li><b>Components</b> become links, named after the component.</li>
+        <li><b>Joints</b> become robot joints. Rigid joints become fixed, revolute joints become revolute, and slider joints become prismatic.</li>
+        <li><b>Geometry</b> is exported as meshes, one set per link.</li>
+      </ul>
+      <p>The output is plain files, so you can read and edit them. [Verify which mass, inertia and collision values F2D Studio writes, and which you add by hand.]</p>
+    </section>
+
+    <section id="doc-package" data-label="The package" hidden>
+      <p class="eyebrow">Build</p>
+      <h1>The package</h1>
+      <p>What the export creates, and how to build it.</p>
+      <pre><code>my_robot_description/
+  urdf/        robot description (URDF or xacro)
+  meshes/      exported geometry
+  launch/      launch files
+  package.xml
+  CMakeLists.txt</code></pre>
+      <p>[Replace this tree with the real output.] Build it from your ROS 2 workspace:</p>
+      <pre><code>cd ~/ros2_ws
+colcon build --packages-select my_robot_description
+source install/setup.bash</code></pre>
+    </section>
+
+    <section id="doc-simulate" data-label="Simulate in Gazebo" hidden>
+      <p class="eyebrow">Build</p>
+      <h1>Simulate in Gazebo</h1>
+      <p>Spawn the robot and check that it behaves.</p>
+      <pre><code>ros2 launch my_robot_description [launch_file].py</code></pre>
+      <p>Look for these in the simulator:</p>
+      <ul>
+        <li>The robot spawns without errors.</li>
+        <li>It holds still instead of drifting or collapsing.</li>
+        <li>Each joint moves when you command it, in the direction you expect.</li>
+        <li>Joint states publish on <code>/joint_states</code>.</li>
+      </ul>
+      <p>If something is wrong, fix the Fusion 360 design and export again.</p>
+    </section>
+
+    <section id="doc-fusion" data-label="Prepare your design" hidden>
+      <p class="eyebrow">Fusion 360</p>
+      <h1>Prepare your design</h1>
+      <p>A clean assembly gives a clean robot. Before you export:</p>
+      <ul>
+        <li>Give every component a clear name. Names carry over into your robot files.</li>
+        <li>Define a joint between each pair of moving parts. Parts with no joint have no motion to export.</li>
+        <li>Ground one root component. It becomes the fixed base of the robot.</li>
+        <li>Use millimetres or metres consistently. ROS expects metres, so check scale in Gazebo.</li>
+      </ul>
+    </section>
+
+    <section id="doc-joints" data-label="Joints" hidden>
+      <p class="eyebrow">Fusion 360</p>
+      <h1>Joints</h1>
+      <p>How Fusion 360 joints map to robot joints.</p>
+      <pre><code>Fusion 360     Robot description
+Rigid       -> fixed
+Revolute    -> revolute
+Slider      -> prismatic
+Others      -> [not supported / verify]</code></pre>
+      <p>Cylindrical, pin-slot, planar and ball joints have no direct equivalent in a basic robot description. Replace them with a combination of supported joints, or [describe how F2D Studio handles them].</p>
+    </section>
+
+    <section id="doc-github" data-label="GitHub and contributors" hidden>
+      <p class="eyebrow">Project</p>
+      <h1>GitHub and contributors</h1>
+      <p>F2D Studio is open source. Report issues and suggest changes in the <a href="https://github.com/sam-airobotics/F2D-Studio">repository</a>, or <a href="contact.html">get in touch</a>.</p>
+      <p><b>Contributor:</b> <a href="https://github.com/sam-airobotics">sam-airobotics</a></p>
+    </section>
+
+    <section id="doc-troubleshooting" data-label="Troubleshooting" hidden>
+      <p class="eyebrow">Help</p>
+      <h1>Troubleshooting</h1>
+      <h3>The robot falls apart or explodes in Gazebo</h3>
+      <p>Check mass, inertia and joint limits in the exported files, and check that every moving part has a joint.</p>
+      <h3>A joint moves the wrong way</h3>
+      <p>Check the joint axis direction in Fusion 360, then export again.</p>
+      <h3>The robot is the wrong size</h3>
+      <p>Check the units in your Fusion 360 design. ROS uses metres.</p>
+      <h3>colcon build fails</h3>
+      <p>Source ROS 2 first with <code>source /opt/ros/jazzy/setup.bash</code>, then build again. Read the first error in the output, not the last.</p>
+      <h3>Still stuck</h3>
+      <p>Open an issue on <a href="https://github.com/sam-airobotics/F2D-Studio">GitHub</a> with your Fusion 360 version, ROS 2 version and the error text, or use the <a href="contact.html">contact page</a>.</p>
+    </section>
+
+    <div class="pager" id="pager"></div>
+  </main>
+
+  <aside class="toc" aria-label="On this page" id="toc"></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Product</h3><a href="https://github.com/sam-airobotics/F2D-Studio">Download</a><a href="https://github.com/sam-airobotics/F2D-Studio/releases">Releases</a><a href="index.html#how">How it works</a></div>
+      <div><h3>Resources</h3><a href="docs.html">Docs</a><a href="docs.html#getting-started">Getting started</a><a href="docs.html#troubleshooting">Troubleshooting</a></div>
+      <div><h3>Connect</h3><a href="contact.html">Contact</a><a href="https://github.com/sam-airobotics">GitHub</a></div>
+    </div>
+    <p class="copy">© 2026 F2D Studio · [your email]</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

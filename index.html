@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>F2D Studio: Fusion 360 robot designs to ROS 2, ready for simulation</title>
+<meta name="description" content="Export a Fusion 360 robot assembly as a ROS 2 description package and check it in Gazebo. Open source, runs on your machine.">
+<meta name="theme-color" content="#6d3fd1">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("f2d-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="F2D Studio, home"><img src="assets/logo.png" width="44" height="44" alt=""></a>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+    <div class="nav-links" id="nav-links">
+      <a class="opt" href="index.html#how">How it works</a>
+      <a href="docs.html">Docs</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn" href="https://github.com/sam-airobotics/F2D-Studio">Get it on GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+   <div class="hero-grid">
+    <div>
+    <h1>Take your Fusion 360 robot from CAD to simulation.</h1>
+    <p class="lede">F2D Studio exports your Fusion 360 assembly as a ROS 2 description package, then checks that the robot spawns and moves in Gazebo. Your design stays on your machine.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/sam-airobotics/F2D-Studio">Get it on GitHub</a>
+      <a class="btn ghost" href="index.html#how">See how it works</a>
+    </div>
+    <p class="fine">Built for ROS 2 Jazzy and Gazebo Harmonic. For mobile robots, arms, humanoids and other jointed assemblies.</p>
+    </div>
+
+    <div class="clone">
+      <div class="seg" role="group" aria-label="Clone method"><button type="button" data-proto="https" aria-pressed="true">HTTPS</button><button type="button" data-proto="ssh" aria-pressed="false">SSH</button></div>
+      <div class="cmd"><code id="clone-cmd">git clone https://github.com/sam-airobotics/F2D-Studio.git</code><button class="btn ghost copy" type="button" data-copy="#clone-cmd">Copy</button></div>
+      <p class="fine">SSH needs an SSH key added to your GitHub account. <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">How to set one up</a>.</p>
+    </div>
+    <div class="win demo" id="demo" role="group" aria-label="Interactive sample run of an export">
+      <div class="side">
+        <b>Export</b><span data-step="0">Pick assembly</span><span data-step="1">Map joints</span>
+        <b>Checks</b><span data-step="2">Description</span><span data-step="3">Gazebo spawn</span>
+        <b>Output</b><span>my_robot_description</span>
+      </div>
+      <div class="sim">
+        <svg viewBox="0 0 200 140" role="img" aria-label="Sample robot arm. It swings when the Gazebo check runs.">
+          <rect x="70" y="118" width="60" height="12" rx="3" class="s-base"/>
+          <g class="s-j1"><rect x="92" y="62" width="16" height="58" rx="6" class="s-link"/>
+            <g class="s-j2"><rect x="92" y="22" width="16" height="48" rx="6" class="s-link"/><circle cx="100" cy="24" r="6" class="s-grip"/></g>
+            <circle cx="100" cy="64" r="7" class="s-joint"/></g>
+          <circle cx="100" cy="118" r="8" class="s-joint"/>
+        </svg>
+        <button class="btn" id="run" type="button">Run sample export</button>
+      </div>
+      <div class="agent" id="log" role="log" aria-live="polite"><span class="u">&gt; Sample run. Press the button to see the steps.</span></div>
+    </div>
+    <p class="fine">Illustration with example numbers. Your own counts come from your assembly.</p>
+   </div>
+  </div>
+</header>
+
+<section id="export">
+  <div class="wrap split">
+    <div>
+      <h2>Your design, as a ROS 2 description package.</h2>
+      <p class="lede">Start from a Fusion 360 assembly. F2D Studio turns its parts into links, its joints into robot joints, and its geometry into meshes, then writes the files ROS 2 expects.</p>
+      <div class="tabs"><span>Links</span><span>Joints</span><span>Meshes</span><span>Launch files</span></div>
+    </div>
+    <div class="panel">
+      <h3>my_robot_description</h3>
+      <div class="chk"><span>Links named<br><small>from your components</small></span><em>Done</em></div>
+      <div class="chk"><span>Joints mapped<br><small>type and axis</small></span><em>Done</em></div>
+      <div class="chk"><span>Meshes exported<br><small>one per link</small></span><em>Done</em></div>
+      <div class="chk"><span>Package builds<br><small>colcon build</small></span><em>Passed</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="sim">
+  <div class="wrap split flip">
+    <div>
+      <h2>Check it in Gazebo before you build hardware.</h2>
+      <p class="lede">Open the exported robot in Gazebo Harmonic and see problems early: a part in the wrong place, a joint turning the wrong way, a model that falls apart.</p>
+      <div class="tabs"><span>ROS 2 Jazzy</span><span>Gazebo Harmonic</span><span>URDF / xacro</span></div>
+    </div>
+    <div class="panel">
+      <h3>Simulation checks</h3>
+      <div class="chk"><span>Robot spawns without errors</span><em>Passed</em></div>
+      <div class="chk"><span>Holds still</span><em>Passed</em></div>
+      <div class="chk"><span>Joints move when commanded</span><em>Passed</em></div>
+      <div class="chk"><span>Joint states publish</span><em>Passed</em></div>
+    </div>
+  </div>
+</section>
+
+<section id="files">
+  <div class="wrap split">
+    <div>
+      <h2>Plain files you can read and edit.</h2>
+      <p class="lede">The output is a normal ROS 2 package. Open it, change it, commit it to your repository, and re-export whenever the CAD changes.</p>
+    </div>
+    <div class="panel">
+      <h3>urdf/my_robot.urdf.xacro</h3>
+      <div class="diff">
+        <div>&lt;joint name="shoulder" type="revolute"&gt;</div>
+        <div class="a">+ &lt;parent link="base_link"/&gt;</div>
+        <div class="a">+ &lt;child link="upper_arm"/&gt;</div>
+        <div class="a">+ &lt;axis xyz="0 0 1"/&gt;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fusion">
+  <div class="wrap">
+    <h2>What F2D Studio reads from Fusion 360.</h2>
+    <p class="lede">Fusion 360 is Autodesk’s CAD, CAM and simulation software. Robot builders use it to model parts and assemble them with joints. F2D Studio starts from that assembly.</p>
+    <div class="grid3">
+      <div><h3>Components</h3><p>Each part of your robot, such as a base, a link or a wheel, becomes a link in the robot description.</p></div>
+      <div><h3>Joints</h3><p>Fusion’s rigid, revolute and slider joints correspond to fixed, revolute and prismatic joints in a robot description.</p></div>
+      <div><h3>Add-ins</h3><p>Fusion 360 can be extended with add-ins written with its Python or C++ API, which is how an exporter runs inside Fusion.</p></div>
+    </div>
+    <div class="panel" style="margin-top:2.5rem">
+      <h3>Before you export</h3>
+      <p class="prog" id="prog" role="status">0 of 3 ready</p>
+      <label class="chk tick"><input type="checkbox"><span>Name every component clearly<br><small>names carry over into your robot files</small></span></label>
+      <label class="chk tick"><input type="checkbox"><span>Define a joint between each pair of moving parts<br><small>unjoined parts have no motion to export</small></span></label>
+      <label class="chk tick"><input type="checkbox"><span>Ground one root component<br><small>this is the fixed base of the robot</small></span></label>
+    </div>
+    <div class="panel mapper" style="margin-top:1.5rem">
+      <h3>Try the joint mapper</h3>
+      <label for="jt">Fusion 360 joint type</label>
+      <select id="jt"><option value="rigid">Rigid</option><option value="revolute" selected>Revolute</option><option value="slider">Slider</option></select>
+      <p class="fine" id="jnote" style="margin-top:.75rem"></p>
+      <pre><code id="jout"></code></pre>
+      <button class="btn ghost copy" type="button" data-copy="#jout">Copy snippet</button>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <h2>One loop from CAD to motion.</h2>
+    <div class="grid3">
+      <div><h3>Design in Fusion 360</h3><p>Model and assemble your robot the way you already do.</p></div>
+      <div><h3>Export and build</h3><p>Generate the description package and build it with colcon.</p></div>
+      <div><h3>Test in simulation</h3><p>Launch it in Gazebo, fix the design, and export again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <h2>Open source. Runs on your machine.</h2>
+    <div class="grid3">
+      <div><h3>Your repository</h3><p>Everything lives on GitHub, where you can read the code and report issues.</p></div>
+      <div><h3>Runs locally</h3><p>Export and simulation run on your computer.</p></div>
+      <div><h3>Your CAD stays yours</h3><p>Your designs are not uploaded anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>From install to your first simulated robot.</h2>
+    <ol class="steps">
+      <li><h3>Install</h3><p>Add F2D Studio to Fusion 360 from the GitHub repository.</p></li>
+      <li><h3>Open your assembly</h3><p>Check that components and joints are named clearly.</p></li>
+      <li><h3>Export</h3><p>Generate the ROS 2 description package.</p></li>
+      <li><h3>Build and launch</h3><p>Run colcon build, then open the robot in Gazebo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contributors">
+  <div class="wrap split">
+    <div>
+      <h2>Contributor.</h2>
+      <p class="lede">F2D Studio is open source. Follow the project, report an issue, or contribute on GitHub.</p>
+    </div>
+    <div class="panel">
+      <h3>sam-airobotics</h3>
+      <div class="chk"><span>GitHub profile<br><small>github.com/sam-airobotics</small></span><a class="btn ghost" href="https://github.com/sam-airobotics">View profile</a></div>
+      <div class="chk"><span>Project repository<br><small>sam-airobotics/F2D-Studio</small></span><a class="btn ghost" href="https://github.com/sam-airobotics/F2D-Studio">Open repo</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="download">
+  <div class="wrap">
+    <h2>Export your first robot.</h2>
+    <p class="lede">Free and open source on GitHub.</p>
+    <div class="cta-row"><a class="btn" href="https://github.com/sam-airobotics/F2D-Studio">Get it on GitHub</a><a class="btn ghost" href="docs.html">Read the docs</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Product</h3><a href="https://github.com/sam-airobotics/F2D-Studio">Download</a><a href="https://github.com/sam-airobotics/F2D-Studio/releases">Releases</a><a href="index.html#how">How it works</a></div>
+      <div><h3>Resources</h3><a href="docs.html">Docs</a><a href="docs.html#getting-started">Getting started</a><a href="docs.html#troubleshooting">Troubleshooting</a></div>
+      <div><h3>Connect</h3><a href="contact.html">Contact</a><a href="https://github.com/sam-airobotics">GitHub</a></div>
+    </div>
+    <p class="copy">© 2026 F2D Studio · [your email]</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
